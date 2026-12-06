@@ -14,7 +14,7 @@
   "dependencies": {
     "@sofidevo/astro-dynamic-header": "*",
     "@types/three": "^0.185.4",
-    "astro": "^7.3.8",
+    "astro": "^7.4.14",
     "three": "^0.185.1"
   }
 }
