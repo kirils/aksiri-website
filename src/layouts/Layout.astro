@@ -50,18 +50,7 @@ const menuItems = [
         homeUrl: url('/'),
         menuItems: menuItems
       }}
-      theme={{
-        light: {
-          backgroundColor: 'rgba(255, 255, 255, 0.85)',
-          textColor: '#161a2b',
-          accentColor: '#6c5ce7'
-        },
-        dark: {
-          backgroundColor: 'rgba(13, 13, 13, 0.8)',
-          textColor: '#e7eaf3',
-          accentColor: '#6c5ce7'
-        }
-      }}
+      classNames={{ header: 'site-header-bar' }}
     >
       <button slot="actions" type="button" class="theme-toggle" aria-label="Switch to light theme" title="Switch theme">
         <svg class="theme-toggle__sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
@@ -126,6 +115,8 @@ const menuItems = [
         --accent-2: #00d2a8;
         --on-accent: #ffffff;
         --hero-glow: #131722;
+        --header-glass: rgba(13, 13, 13, 0.8);
+        --header-solid: #0d0d0d;
         --radius: 12px;
       }
 
@@ -141,6 +132,17 @@ const menuItems = [
         --accent-2: #00866d;
         --on-accent: #ffffff;
         --hero-glow: #e9e6fb;
+        --header-glass: rgba(255, 255, 255, 0.85);
+        --header-solid: #ffffff;
+      }
+
+      /* Header package (v5) is themed through CSS variables only. These rules are
+         unlayered, so they beat the package's @layer components styles. */
+      .site-header-bar {
+        background-color: var(--header-glass);
+        --bg-color-opaque: var(--header-solid);
+        --text-color: var(--text);
+        --accent-color: var(--accent);
       }
 
       .theme-toggle {
